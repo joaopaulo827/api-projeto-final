@@ -57,8 +57,7 @@ Todo erro responde `{ "erro": "mensagem" }`. Erros de dados (400) trazem também
 
 ```bash
 npm install
-cp .env postgresql://neondb_owner:npg_cumxvR9f3pgY@ep-icy-tree-b6s4dzta.c-2.sa-east-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require 
-cp .env 02df1909c933e553e837f30bd69dcf7871489b52050f09207a4db81bad074405
+cp .env.example .env        # preencha DATABASE_URL e JWT_SECRET
 npx prisma generate
 npx prisma migrate dev
 npm run seed
