@@ -1,40 +1,47 @@
 import express from 'express';
-import livrosRoutes from './routes/livrosRoutes.js';
+import cors from 'cors';
+import authRoutes from './routes/authRoutes.js';
 import generosRoutes from './routes/generosRoutes.js';
+import livrosRoutes from './routes/livrosRoutes.js';
 import { ErroApi } from './erros.js';
 
 const app = express();
 
+app.use(cors());
+
 app.use(express.json());
 
 app.get('/health', (req, res) => {
-  res.json({
-    status: 'ok',
-    horario: new Date().toISOString()
-  });
+  res.json({ status: 'ok', horario: new Date().toISOString() });
 });
 
 app.get('/', (req, res) => {
   res.json({
-    nome: 'Organizador de livros',
-    versao: '0.1.0',
+    nome: 'API Biblioteca Digital',
+    versao: '1.0.0',
     rotas: [
-      'GET /api/livros',
+      'POST /api/auth/cadastro',
+      'POST /api/auth/login',
+      'GET /api/auth/me',
       'GET /api/generos',
+      'POST /api/generos',
+      'GET /api/livros',
       'GET /api/livros/:id',
       'POST /api/livros',
-      'POST /api/generos',
       'PUT /api/livros/:id',
-      'DELETE /api/livros/:id'
-    ]
+      'DELETE /api/livros/:id',
+    ],
   });
 });
-app.use('/api/livros', livrosRoutes);
-app.use('/api/generos', generosRoutes);
 
-app.use((req, res)=>{
-   res.status(404).json({ erro: `Rota ${req.method} ${req.path} não existe` });
-})
+app.use('/api/auth', authRoutes);
+app.use('/api/generos', generosRoutes);
+app.use('/api/livros', livrosRoutes);
+
+app.use((req, res) => {
+  res.status(404).json({ erro: `Rota ${req.method} ${req.path} não existe` });
+});
+
 app.use((erro, req, res, next) => {
 
   if (erro instanceof ErroApi) {
