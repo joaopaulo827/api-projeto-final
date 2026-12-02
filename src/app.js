@@ -1,4 +1,3 @@
-
 import express from 'express';
 import cors from 'cors';
 
@@ -9,11 +8,13 @@ import { ErroApi } from './erros.js';
 
 const app = express();
 
+console.log('VERSÃO NOVA DO APP.JS - CORS TESTE 123');
+
 const origensPermitidas = [
   'http://localhost:3000'
 ];
 
-const configuracaoCors = {
+app.use(cors({
   origin: function (origin, callback) {
     if (!origin || origensPermitidas.includes(origin)) {
       return callback(null, true);
@@ -23,15 +24,8 @@ const configuracaoCors = {
     return callback(new Error('Origem não permitida pelo CORS'));
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization'],
-  optionsSuccessStatus: 204
-};
-
-// CORS antes de todas as rotas
-app.use(cors(configuracaoCors));
-
-// Tratamento explícito do preflight
-app.options(/.*/, cors(configuracaoCors));
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 app.use(express.json());
 
