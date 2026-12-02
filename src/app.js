@@ -1,5 +1,7 @@
+
 import express from 'express';
 import cors from 'cors';
+
 import authRoutes from './routes/authRoutes.js';
 import generosRoutes from './routes/generosRoutes.js';
 import livrosRoutes from './routes/livrosRoutes.js';
@@ -7,12 +9,31 @@ import { ErroApi } from './erros.js';
 
 const app = express();
 
-app.use(cors());
+const origensPermitidas = [
+  'http://localhost:3000',
+  'https://SEU-FRONTEND.vercel.app'
+];
+
+app.use(cors({
+  origin: function (origin, callback) {
+    // Permite requisições sem Origin, como chamadas internas.
+    if (!origin || origensPermitidas.includes(origin)) {
+      return callback(null, true);
+    }
+
+    return callback(new Error('Origem não permitida pelo CORS'));
+  },
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
 
 app.use(express.json());
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok', horario: new Date().toISOString() });
+  res.json({
+    status: 'ok',
+    horario: new Date().toISOString()
+  });
 });
 
 app.get('/', (req, res) => {
@@ -39,24 +60,36 @@ app.use('/api/generos', generosRoutes);
 app.use('/api/livros', livrosRoutes);
 
 app.use((req, res) => {
-  res.status(404).json({ erro: `Rota ${req.method} ${req.path} não existe` });
+  res.status(404).json({
+    erro: `Rota ${req.method} ${req.path} não existe`
+  });
 });
 
 app.use((erro, req, res, next) => {
-
   if (erro instanceof ErroApi) {
-    return res.status(erro.status).json({ erro: erro.message, detalhes: erro.detalhes });
+    return res.status(erro.status).json({
+      erro: erro.message,
+      detalhes: erro.detalhes
+    });
   }
 
   if (erro.type === 'entity.parse.failed') {
-    return res.status(400).json({ erro: 'JSON inválido no corpo da requisição' });
+    return res.status(400).json({
+      erro: 'JSON inválido no corpo da requisição'
+    });
   }
 
   if (erro.code === 'P2002') {
-    return res.status(409).json({ erro: 'Já existe um registro com esse valor' });
+    return res.status(409).json({
+      erro: 'Já existe um registro com esse valor'
+    });
   }
+
   console.error(erro);
-  res.status(500).json({ erro: 'Erro interno no servidor' });
+
+  res.status(500).json({
+    erro: 'Erro interno no servidor'
+  });
 });
 
 export default app;
