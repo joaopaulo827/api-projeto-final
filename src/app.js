@@ -10,22 +10,28 @@ import { ErroApi } from './erros.js';
 const app = express();
 
 const origensPermitidas = [
-  'http://localhost:3000',
-  'https://SEU-FRONTEND.vercel.app'
+  'http://localhost:3000'
 ];
 
-app.use(cors({
+const configuracaoCors = {
   origin: function (origin, callback) {
-    // Permite requisições sem Origin, como chamadas internas.
     if (!origin || origensPermitidas.includes(origin)) {
       return callback(null, true);
     }
 
+    console.log('Origem bloqueada pelo CORS:', origin);
     return callback(new Error('Origem não permitida pelo CORS'));
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
-}));
+  optionsSuccessStatus: 204
+};
+
+// CORS antes de todas as rotas
+app.use(cors(configuracaoCors));
+
+// Tratamento explícito do preflight
+app.options(/.*/, cors(configuracaoCors));
 
 app.use(express.json());
 
@@ -93,3 +99,4 @@ app.use((erro, req, res, next) => {
 });
 
 export default app;
+
