@@ -23,7 +23,7 @@ CREATE TABLE "livros" (
     "titulo" TEXT NOT NULL,
     "isbn" TEXT,
     "ano" INTEGER,
-    "status" TEXT NOT NULL DEFAULT 'disponivel',
+    "disponivel" BOOLEAN NOT NULL DEFAULT TRUE,
     "generoId" INTEGER NOT NULL,
     "criadoEm" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 

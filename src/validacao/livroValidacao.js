@@ -17,9 +17,12 @@ export function validarLivro(dados, parcial = false) {
   if (dados.ano !== undefined && dados.ano !== null) {
     if (!Number.isInteger(dados.ano)) erros.push('ano precisa ser um número inteiro');
   }
-  if (dados.status !== undefined) {
-    if (!STATUS_VALIDOS.includes(dados.status)) erros.push(`status precisa ser: ${STATUS_VALIDOS.join(', ')}`);
-  }
+if (
+  dados.disponivel !== undefined &&
+  typeof dados.disponivel !== 'boolean'
+) {
+  erros.push('disponivel precisa ser true ou false');
+}
   if (!parcial || dados.generoId !== undefined) {
     if (!Number.isInteger(dados.generoId) || dados.generoId <= 0) erros.push('generoId é obrigatório e precisa ser um número inteiro');
   }

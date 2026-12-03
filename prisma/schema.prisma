@@ -30,7 +30,7 @@ model Livro {
   autor String @default("Desconhecido")
   isbn     String?  @unique
   ano      Int?
-  status   String   @default("disponivel")
+  disponivel Boolean @default(true)
   generoId Int
   genero   Genero   @relation(fields: [generoId], references: [id])
   criadoEm DateTime @default(now())
