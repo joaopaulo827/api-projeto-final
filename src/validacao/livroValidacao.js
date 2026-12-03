@@ -7,6 +7,10 @@ export function validarLivro(dados, parcial = false) {
   if (!parcial || dados.titulo !== undefined) {
     if (typeof dados.titulo !== 'string' || dados.titulo.trim() === '') erros.push('titulo é obrigatório e precisa ser um texto');
   }
+  if (dados.autor !== undefined &&
+    (typeof dados.autor !== 'string' || dados.autor.trim() === '')) {
+  erros.push('autor deve ser um texto válido');
+}
   if (dados.isbn !== undefined && dados.isbn !== null) {
     if (typeof dados.isbn !== 'string' || dados.isbn.trim() === '') erros.push('isbn precisa ser um texto');
   }

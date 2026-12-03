@@ -27,6 +27,7 @@ model Genero {
 model Livro {
   id       Int      @id @default(autoincrement())
   titulo   String
+  autor String @default("Desconhecido")
   isbn     String?  @unique
   ano      Int?
   status   String   @default("disponivel")

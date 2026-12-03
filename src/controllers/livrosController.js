@@ -27,31 +27,29 @@ export async function listarLivros(req, res) {
   res.json(livros);
 }
 
-// GET /api/livros/:id
 export async function buscarPorId(req, res) {
   const livro = await buscarOuFalhar(lerId(req.params.id));
   res.json(livro);
 }
 
-// POST /api/livros
 export async function criar(req, res) {
   const dados = req.body ?? {};
   validarLivro(dados);
   await conferirGenero(dados.generoId);
   const novo = await prisma.livro.create({
-    data: {
-      titulo: dados.titulo,
-      isbn: dados.isbn,
-      ano: dados.ano,
-      status: dados.status,
-      generoId: dados.generoId,
-    },
+data: {
+  titulo: dados.titulo,
+  autor: dados.autor,
+  isbn: dados.isbn,
+  ano: dados.ano,
+  status: dados.status,
+  generoId: dados.generoId,
+},
     include: incluir,
   });
   res.status(201).json(novo);
 }
 
-// PUT /api/livros/:id
 export async function atualizar(req, res) {
   const id = lerId(req.params.id);
   await buscarOuFalhar(id);
@@ -60,13 +58,14 @@ export async function atualizar(req, res) {
   await conferirGenero(dados.generoId);
   const atualizado = await prisma.livro.update({
     where: { id },
-    data: {
-      titulo: dados.titulo,
-      isbn: dados.isbn,
-      ano: dados.ano,
-      status: dados.status,
-      generoId: dados.generoId,
-    },
+  data: {
+    titulo: dados.titulo,
+    autor: dados.autor,
+    isbn: dados.isbn,
+    ano: dados.ano,
+    status: dados.status,
+    generoId: dados.generoId,
+  },
     include: incluir,
   });
   res.json(atualizado);
