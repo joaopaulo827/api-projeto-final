@@ -1,20 +1,21 @@
+
 import express from 'express';
 import cors from 'cors';
 
 import authRoutes from './routes/authRoutes.js';
 import generosRoutes from './routes/generosRoutes.js';
 import livrosRoutes from './routes/livrosRoutes.js';
+
 import { ErroApi } from './erros.js';
 
 const app = express();
 
-console.log('VERSÃO NOVA DO APP.JS - CORS TESTE 123');
-
 const origensPermitidas = [
-  'http://localhost:3000'
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
 ];
 
-app.use(cors({
+const configuracaoCors = {
   origin: function (origin, callback) {
     if (!origin || origensPermitidas.includes(origin)) {
       return callback(null, true);
@@ -24,8 +25,11 @@ app.use(cors({
     return callback(new Error('Origem não permitida pelo CORS'));
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
-}));
+  allowedHeaders: ['Content-Type', 'Authorization'],
+  optionsSuccessStatus: 204
+};
+
+app.use(cors(configuracaoCors));
 
 app.use(express.json());
 
@@ -93,4 +97,3 @@ app.use((erro, req, res, next) => {
 });
 
 export default app;
-
