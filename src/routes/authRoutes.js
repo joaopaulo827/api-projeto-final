@@ -1,5 +1,11 @@
 import { Router } from 'express';
-import { cadastrar, login, eu } from '../controllers/authController.js';
+
+import {
+  cadastrar,
+  login,
+  eu
+} from '../controllers/authController.js';
+
 import { autenticar } from '../middlewares/autenticar.js';
 
 const router = Router();
