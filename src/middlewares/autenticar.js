@@ -18,8 +18,14 @@ export function autenticar(req, res, next) {
     };
 
     next();
-  } catch (erro) {
-    console.log('ERRO JWT:', erro.name);
-    throw new ErroApi(401, 'Token ausente ou inválido');
-  }
+} catch (erro) {
+  console.log("ERRO JWT:", erro.name);
+  console.log("DETALHE JWT:", erro.message);
+
+  throw new ErroApi(401, 'Token ausente ou inválido');
 }
+}
+console.log(
+  "JWT_SECRET no LOGIN:",
+  !!process.env.JWT_SECRET
+);

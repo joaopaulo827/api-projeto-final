@@ -49,3 +49,7 @@ export async function eu(req, res) {
   }
   res.json(usuario);
 }
+console.log(
+  "JWT_SECRET no MIDDLEWARE:",
+  !!process.env.JWT_SECRET
+);
