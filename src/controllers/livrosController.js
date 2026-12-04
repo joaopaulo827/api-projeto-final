@@ -47,8 +47,15 @@ export async function buscarPorId(req, res) {
 export async function criar(req, res) {
   const dados = req.body ?? {};
 
-  validarLivro(dados);
-  await conferirGenero(dados.generoId);
+  console.log("DADOS RECEBIDOS:", dados);
+  console.log("TIPOS:", {
+    titulo: typeof dados.titulo,
+    autor: typeof dados.autor,
+    isbn: typeof dados.isbn,
+    ano: typeof dados.ano,
+    disponivel: typeof dados.disponivel,
+    generoId: typeof dados.generoId,
+  });
 
   const novo = await prisma.livro.create({
     data: {
