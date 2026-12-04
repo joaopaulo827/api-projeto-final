@@ -9,6 +9,8 @@ export function autenticar(req, res, next) {
     throw new ErroApi(401, 'Token ausente ou inválido');
   }
 
+  console.log("JWT_SECRET no MIDDLEWARE:", !!process.env.JWT_SECRET);
+
   try {
     const dados = jwt.verify(token, process.env.JWT_SECRET);
 
@@ -18,14 +20,11 @@ export function autenticar(req, res, next) {
     };
 
     next();
-} catch (erro) {
-  console.log("ERRO JWT:", erro.name);
-  console.log("DETALHE JWT:", erro.message);
 
-  throw new ErroApi(401, 'Token ausente ou inválido');
+  } catch (erro) {
+    console.log("ERRO JWT:", erro.name);
+    console.log("DETALHE JWT:", erro.message);
+
+    throw new ErroApi(401, 'Token ausente ou inválido');
+  }
 }
-}
-console.log(
-  "JWT_SECRET no LOGIN:",
-  !!process.env.JWT_SECRET
-);
